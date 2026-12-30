@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every word is a planet</title>
+<meta name="claude:search" content="A toy universe where any typed word becomes its own spinning planet. The letters decide the orbit, seas, mountains, rings, moons and city lights. Each world also has creatures, a language, an anthem and a live new year countdown. Full-screen 3D planet above bold colour bands taken from it. Also: procedural planet generator, word toy, world builder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--deep:#0c1016;--field:#e9b48a;--ink:#1c1410;--sea:#24505c;--pale:#f3ece4;--hot:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:#fff;color-scheme:dark;font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h2{font:800 clamp(30px,4.6vw,50px)/1.05 Anybody,Figtree,sans-serif;font-stretch:115%;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:99px;padding:8px 20px;font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.lead{max-width:62ch;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1000px;overflow:hidden;background:var(--deep)}
+#sky{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}#sky:active{cursor:grabbing}
+#hero .ui{position:absolute;inset:0;padding:clamp(18px,3vw,40px) max(5vw,18px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#hero .ui>*{pointer-events:auto}#hero h1{font:700 18px/1.3 Figtree,sans-serif;pointer-events:none}
+#hero form{width:min(46%,580px)}
+#hero label{display:block;opacity:.85}
+#word{display:block;width:100%;background:none;border:0;border-bottom:3px solid #fff9;border-radius:0;padding:0 0 6px;margin:2px 0 14px;font-family:Anybody,Figtree,sans-serif;font-weight:850;font-stretch:112%;line-height:1.1;height:1.35em;outline-offset:6px}
+#say{font-size:18px;line-height:1.45;max-width:44ch;min-height:4.4em;text-shadow:0 1px 10px #000a}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#luck{background:#fff;color:#14161c}#sing0{background:#fff2;border:2px solid #fff8}
+@media(max-width:900px){#hero form{width:100%}#say{font-size:16.5px}}
+</style>
+<section id="hero"><canvas id="sky" aria-label="The planet grown from your word. Drag to turn it."></canvas>
+<div class="ui"><h1>Every word is a planet</h1>
+<form id="f"><label for="word">Type any word</label>
+<input id="word" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" value="moonlight">
+<p id="say" aria-live="polite"></p>
+<div class="row"><button type="button" id="luck">Surprise me</button><button type="button" id="sing0">Hear it sing</button></div></form></div></section>
+
+<div id="rest">
+<style>
+#why{background:var(--field);color:var(--ink)}
+#rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px;margin-top:36px}
+#rules b{display:block;font:850 clamp(30px,3.6vw,46px)/1.1 Anybody,Figtree,sans-serif;overflow-wrap:anywhere;letter-spacing:.04em}
+#rules b.no{opacity:.32}#rules h3{font-size:16px;margin-top:8px}#rules p{font-size:15.5px;line-height:1.45}
+@media(max-width:900px){#rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
+</style>
+<section id="why" class="band"><div class="in"><h2>Your spelling did this</h2><p class="lead" id="whyl"></p><ul id="rules"></ul></div></section>
+
+<style>
+#land{background:var(--pale);color:var(--ink)}#scene{display:block;width:100%;height:clamp(420px,46vw,600px)}
+.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.lid{animation:lid 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes lid{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#folk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}#folk h3{font:800 25px/1.15 Anybody,Figtree,sans-serif}
+#land .band{padding-top:30px}@media(max-width:640px){#folk{grid-template-columns:1fr;gap:20px}}
+</style>
+<section id="land"><svg id="scene" role="img" aria-label="A view from the surface with three local creatures"></svg>
+<div class="band"><div class="in"><ul id="folk"></ul></div></div></section>
+
+<style>
+#life{background:var(--sea);color:#fff}#life .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+#talk{margin-top:22px}#talk li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:11px 0;border-top:1px solid #fff4}
+#talk b{font:750 21px/1.3 Anybody,Figtree,sans-serif}
+#notes{display:flex;align-items:flex-end;gap:5px;height:190px;margin:22px 0 18px}
+#notes i{flex:1;max-width:58px;border-radius:7px 7px 3px 3px;background:#fff3;font:750 17px/1 Anybody,Figtree,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;transition:background .15s}
+#notes i.on{background:var(--field);color:var(--ink)}#sing{background:var(--field);color:var(--ink)}
+@media(max-width:760px){#life .g{grid-template-columns:1fr}}
+</style>
+<section id="life" class="band"><div class="in g">
+<div><h2>Useful phrases</h2><p class="lead" id="tl"></p><ul id="talk"></ul></div>
+<div><h2>The anthem</h2><p class="lead" id="al"></p><div id="notes" aria-hidden="true"></div><button id="sing">Play the anthem</button></div></div></section>
+
+<style>
+#time{background:var(--deep)}#cd{font:850 clamp(34px,7.6vw,98px)/1 Anybody,Figtree,sans-serif;font-variant-numeric:tabular-nums;margin:22px 0 10px;color:var(--field)}
+#cd{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(14px,4vw,56px)}#cd small{display:block;font:500 16px/1.4 Figtree,sans-serif;color:#fff;margin-top:6px}
+#vis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}#vis b{display:block;font:800 clamp(24px,3vw,36px)/1.15 Anybody,Figtree,sans-serif}
+#age{width:84px;height:44px;font-size:18px;font-weight:700;text-align:center;border:2px solid #fff8;border-radius:10px;background:#fff1;margin:0 4px}
+@media(max-width:640px){#vis{grid-template-columns:1fr;gap:22px}}
+</style>
+<section id="time" class="band"><div class="in"><h2 id="nyh"></h2><div id="cd"></div><p class="lead" id="ny"></p>
+<div id="vis"><div><b id="ageo"></b><label>if you are <input id="age" type="number" min="0" max="120" value="25" inputmode="numeric"> on Earth</label></div>
+<div><b id="grav"></b><p id="gravp"></p></div><div><b id="day"></b><p id="dayp"></p></div></div></div></section>
+</div>
+
+<style>
+#atlas{background:var(--field);color:var(--ink)}#orbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:22px 12px;margin-top:30px}
+#orbs button{width:100%;background:none;border-radius:14px;padding:8px 4px;display:block;overflow-wrap:anywhere;line-height:1.25;font-size:15px}#orbs button:hover{background:#0001}
+#orbs svg{display:block;width:78px;height:62px;margin:0 auto 8px;overflow:visible}
+</style>
+<section id="atlas" class="band"><div class="in"><h2>Your atlas</h2><p class="lead">Worlds you visit are kept here, in this browser only. The same word always grows the same planet, for everyone. A few unusual words behave in unusual ways.</p><ul id="orbs"></ul></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,0x85ebca6b);return(h^h>>>13)>>>0};
+const rnd=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
+const lin=(L,C,H)=>{const a=C*Math.cos(H*TAU/360),b=C*Math.sin(H*TAU/360),l=(L+.3963*a+.2158*b)**3,m=(L-.1056*a-.0639*b)**3,s=(L-.0895*a-1.2915*b)**3;
+ return[4.0767*l-3.3077*m+.2310*s,-1.2685*l+2.6098*m-.3413*s,-.0042*l-.7034*m+1.7076*s].map(v=>clamp(v,0,1))};
+const css=(L,C,H)=>'rgb('+lin(L,C,H).map(v=>Math.round(255*(v<.0031?12.92*v:1.055*v**(1/2.4)-.055))).join()+')';
+const pl=(n,w)=>n+' '+w+(n===1?'':'s'),num=['no','one','two','three','four','five','six'];
+
+/* word to world */
+const cut=s=>typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):[...s];
+function world(raw){
+ const name=raw.normalize('NFC').trim().toLowerCase().replace(/\s+/g,' ');
+ const L=cut(name).filter(c=>/[\p{L}\p{N}]/u.test(c)).map(c=>{const b=c.normalize('NFD')[0];return/[a-z]/.test(b)?{c,k:b}:{c,k:String.fromCharCode(97+[...c].reduce((a,x)=>a+x.codePointAt(0),0)%26),x:1}});
+ if(!L.length)L.push({c:'?',k:'q'});
+ const seed=hash(name),r=rnd(seed),get=re=>L.filter(l=>re.test(l.k)),n=L.length;
+ const V=get(/[aeiouy]/),K=get(/[bcdgkpqtx]/),S=get(/[fhsvwz]/),O=get(/[oq]/),I=get(/[ij]/),seen={},D=[];
+ L.forEach(l=>{seen[l.c]=(seen[l.c]||0)+1});for(const c in seen)if(seen[c]>1)D.push({c});
+ const w={name,L,seed,V,K,S,O,I,D,n};
+ w.gas=n>=10;w.rad=w.gas?4+Math.min(n-10,8)*.9:.4+.13*n;
+ w.dist=.45*7.1**((L[0].k.charCodeAt(0)-97)/25);
+ w.cloud=clamp(S.length/n*1.7,.06,.85);w.water=clamp(V.length/n*1.55-.06,.03,.95);w.rough=clamp(K.length/n*1.9,.08,1);
+ w.rings=Math.min(O.length,3);w.moons=Math.min(I.length,4);w.city=w.gas?0:Math.min(D.length,3);
+ w.temp=278/Math.sqrt(w.dist)+8+w.cloud*52;w.year=365.25*w.dist**1.5;w.day=w.gas?8+r()*9:11+r()*r()*70;
+ w.g=w.gas?.8+r()*1.5:w.rad**1.7;w.hue=r()*360;w.tilt=(r()-.5)*.9;w.off=[r()*40,r()*40,r()*40];
+ w.sea=(w.hue+130+r()*100)%360;
+ if(name==='earth'){Object.assign(w,{gas:false,rad:1,dist:1,water:.7,cloud:.45,rings:0,moons:1,city:3,temp:288,year:365.25,day:24,g:1,hue:135,sea:245,tilt:.41,known:1})}
+ w.party=/^(new ?year|happy new year|2027|nawabarsha|festival|party|fireworks?)$/.test(name)?1:0;w.void=/^(nothing|void|nowhere|empty)$/.test(name);
+ w.ice=w.temp<258;w.lava=w.temp>372;
+ if(w.party)w.city=w.gas?0:3;
+ const h=w.hue,s=w.sea;
+ w.col={a:lin(.46,.1,h),b:lin(.68,.12,h+28),c:w.ice?lin(.95,.02,s):lin(.87,.06,h+50),d:w.lava?lin(.16,.03,h):w.ice?lin(.84,.05,s):lin(.34,.1,s),e:w.lava?[1,.23,.02]:w.ice?lin(.94,.025,s):lin(.64,.12,s),f:lin(.76,.11,s)};
+ return w}
+
+/* planet shader */
+const cv=$('sky'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+const FS=`precision highp float;
+uniform vec2 res,ctr;uniform float R,t,rings,water,cloud,rough,gas,ice,lava,city,party,here;uniform vec3 off,A,B,C,D,E,F,rn;uniform mat3 rot;uniform vec4 mo[4];
+const vec3 L=vec3(-.62,.48,.62);
+float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p.yzx*2.03+7.1;a*=.5;}return s/.97;}
+float ht(vec3 n){vec3 p=n*1.9+off;float w=ns(p*1.3+4.);float h=fb(p+w*.9);float rg=1.-abs(2.*ns(n*6.+off)-1.);return h+rough*.13*(rg-.5)*smoothstep(.42,.62,h);}
+float ringd(float r){float w=.22*rings;if(r<1.38||r>1.38+w)return 0.;float x=(r-1.38)*30.;return (.35+.65*ns(vec3(x,off.x,1.)))*smoothstep(.15,.35,ns(vec3(x*.32,3.,off.y)))*smoothstep(0.,.03,r-1.38)*smoothstep(0.,.05,1.38+w-r);}
+vec3 stars(vec2 u){vec3 c=vec3(0);for(int i=0;i<2;i++){float s=i==0?42.:90.;vec2 g=floor(u*s),f=fract(u*s)-.5;float h=h1(vec3(g,float(i)+2.));if(h>.93){vec2 o=vec2(h1(vec3(g,5.)),h1(vec3(g,8.)))-.5;float d=length(f-o*.6);c+=mix(vec3(1.,.85,.75),vec3(.75,.88,1.),h1(vec3(g,9.)))*smoothstep(.12,.0,d)*(h-.93)*14.*(.75+.25*sin(t*1.5+h*900.));}}return c;}
+void main(){vec2 px=gl_FragCoord.xy,uv=px/res.y;vec3 Lg=normalize(L);
+vec2 p=(px-ctr)/max(R*here,1.);float rr=dot(p,p);
+float neb=fb(vec3(uv*2.2,off.x));vec3 col=mix(D,A,neb)*.05+F*.09*pow(smoothstep(.45,.85,neb),2.)+stars(uv);
+float sz=rr<1.?sqrt(1.-rr):-9.;
+if(here>.01){
+ float gd=max(sqrt(rr)-1.,0.);if(rr>.8){vec2 q=normalize(p);float li=smoothstep(-.7,.9,dot(q,normalize(Lg.xy)));col+=F*li*(exp(-gd*22.)*.9+exp(-gd*5.)*.16)*(.5+.6*cloud);}
+ if(rr<1.){vec3 N=vec3(p,sz),n=rot*N,Ln=rot*Lg;float nl=dot(N,Lg),sh=1.;vec3 c;float glow=0.;vec3 em=vec3(0);
+  if(gas>.5){float tb=fb(n*vec3(2.,5.,2.)+off+vec3(t*.01,0,0));float y=n.y*5.5+tb*1.7;float b=ns(vec3(y*1.5,off.y,0.)),b2=ns(vec3(y*4.,off.z,2.));c=mix(A,B,smoothstep(.25,.75,b));c=mix(c,C,smoothstep(.5,.85,b2)*.75);c=mix(c,D,smoothstep(.6,.9,ns(vec3(y*2.6,1.,off.x)))*.5);
+   vec3 sp=normalize(vec3(.6,-.32,.7));vec3 dd=(n-sp)*vec3(1.,1.9,1.);float sd=length(dd);float sw=ns(vec3(sd*22.-atan(dd.y,dd.x)*1.5,off.xy));c=mix(c,mix(C,E,sw),smoothstep(.34,.2,sd)*.85);c*=.86+.28*tb;}
+  else{float wl=.5+(water-.5)*.42;float h=ht(n),e=h-wl;float h2=ht(normalize(n+Ln*.025));
+   if(e<0.){float dp=smoothstep(-.16,0.,e);c=mix(D,E,dp*dp);
+     if(lava>.5){float cr=1.-abs(2.*fb(n*5.+off)-1.);float k=smoothstep(.86,.98,cr);em=(vec3(1.,.26,.03)*(k*1.6+.22*dp)+vec3(1.,.7,.2)*smoothstep(.95,1.,cr))*(1.-.75*party);c=D;}
+     else if(ice>.5){float cr=1.-abs(2.*ns(n*9.+off+fb(n*6.))-1.);c*=1.-.28*smoothstep(.9,1.,cr);}
+     else{vec3 H=normalize(Lg+vec3(0,0,1));sh+=pow(max(dot(N,H),0.),60.)*1.3;}}
+   else{c=mix(A,B,smoothstep(.0,.14,e+.08*(ns(n*14.)-.5)));c=mix(c,C,smoothstep(.15,.27,e));c=mix(mix(C,B,.4),c,smoothstep(.0,.018,e));sh+=clamp((h-h2)*(5.+7.*rough),-.65,.6);}
+   if(lava<.5){float cap=abs(n.y)+(fb(n*4.+off)-.5)*.35;c=mix(c,vec3(.93,.96,1.),smoothstep(ice>.5?.5:.86,ice>.5?.62:.92,cap));}
+   if(city>.0&&e>0.){vec3 q=n*46.;float cl=smoothstep(.62-city*.05,.74,fb(n*5.+off+9.));float li=step(.55,h1(floor(q)))*smoothstep(.55,.1,length(fract(q)-.5));em+=vec3(1.,.74,.4)*li*(cl*2.6+.12)*smoothstep(.12,-.15,nl);}
+   vec3 cp=n*2.3+off.zxy;cp.x+=t*.012;float cw=fb(cp+1.4*fb(cp*1.4));float cd=smoothstep(.72-cloud*.42,.86-cloud*.3,cw);c=mix(c,vec3(.95),cd*.88);sh=mix(sh,1.,cd);em*=1.-cd*.7;}
+  float day=smoothstep(-.12,.25,nl)*(.25+.85*max(nl,0.));
+  if(rings>0.){float k=-dot(rn,N)/dot(rn,Lg);if(k>0.)day*=1.-.75*ringd(length(N+k*Lg));}
+  for(int i=0;i<4;i++){if(mo[i].w>0.){vec3 v=mo[i].xyz-N;float k=dot(v,Lg);if(k>0.)day*=1.-.85*smoothstep(mo[i].w*1.1,mo[i].w*.7,length(v-k*Lg));}}
+  c=c*sh*day*1.35+c*.012+em;
+  float fr=pow(1.-sz,3.);c+=F*fr*smoothstep(-.35,.6,nl)*(.55+.5*cloud);
+  if(party>.5){for(int j=0;j<2;j++){vec3 q=n*(2.3+float(j)*1.1)+float(j)*3.;vec3 id=floor(q);float ph=t*.45+h1(id)*9.;float cy=fract(ph);vec3 o=vec3(h1(id+floor(ph)),h1(id+floor(ph)+3.),h1(id+floor(ph)+6.))*.4+.3;vec3 v=fract(q)-o;float d=length(v);float rg=cy*.42;float sp=step(.4,h1(floor(normalize(v)*4.)+id));vec3 fc=.55+.45*cos(6.28*(h1(id+8.)+vec3(0,.33,.67)));c+=fc*sp*smoothstep(.06,.0,abs(d-rg))*(1.-cy)*5.*(1.-.35*day);}}
+  col=mix(col,c,smoothstep(1.,1.-3./(R*here),sqrt(rr)));}
+ float top=sz;
+ for(int i=0;i<4;i++){vec4 m=mo[i];if(m.w<=0.)continue;vec2 q=(p-m.xy)/m.w;float d=dot(q,q);if(d<1.){float z=sqrt(1.-d),zz=m.z+z*m.w;if(zz>top){vec3 N=vec3(q,z);float s=ns(N*3.+float(i)*7.+off),cr=ns(N*7.+off);float li=max(dot(N,Lg),0.);if(dot(m.xyz,Lg)<0.&&length(m.xyz-dot(m.xyz,Lg)*Lg)<1.)li*=.12;vec3 mc=mix(mix(C,vec3(.7),.5),mix(B,vec3(.4),.5),s)*(.75+.4*cr);col=mix(col,mc*(li*1.25+.015),smoothstep(1.,.93,d));top=zz;}}}
+ if(rings>0.){float z=-(rn.x*p.x+rn.y*p.y)/rn.z;vec3 P=vec3(p,z);float d=ringd(length(P));if(d>0.&&z>top){float s=1.;if(dot(P,Lg)<0.)s=mix(.08,1.,smoothstep(.96,1.04,length(P-dot(P,Lg)*Lg)));col=mix(col,mix(B,C,ns(vec3(length(P)*24.,1.,1.)))*s*.95,d*.86);}}
+}
+col=col/(1.+.18*col);gl_FragColor=vec4(pow(max(col,0.),vec3(.4545)),1.);}`;
+let U=null;
+if(gl){const mk=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  U={};['res','ctr','R','t','rings','water','cloud','rough','gas','ice','lava','city','party','here','off','A','B','C','D','E','F','rn','rot','mo'].forEach(n=>U[n]=gl.getUniformLocation(pr,n))}}
+let W=null,next=null,here=0,yaw=.4,pitch=.15,vy=0,drag=null,T=20,last=0,q=Math.min(devicePixelRatio||1,1.5),slow=0,vis=true;
+function draw(){
+ const w=W;if(!w||!U)return;const cw=cv.clientWidth,ch=cv.clientHeight,X=Math.round(cw*q),Y=Math.round(ch*q);if(cv.width!==X||cv.height!==Y){cv.width=X;cv.height=Y}
+ gl.viewport(0,0,X,Y);const wide=cw>900,size=w.gas?1.1:mix(.78,1,clamp((w.rad-.5)/1.1,0,1));
+ const R=(wide?Math.min(cw*.235,ch*.37):Math.min(cw*.33,ch*.235))*size;
+ const f=(n,v)=>gl.uniform1f(U[n],v),v3=(n,v)=>gl.uniform3fv(U[n],v);
+ gl.uniform2f(U.res,X,Y);gl.uniform2f(U.ctr,(wide?.69:.5)*X,(wide?.53:.655)*Y);f('R',R*q);f('t',T);f('rings',w.rings);f('water',w.water);f('cloud',w.cloud);f('rough',w.rough);f('gas',+w.gas);f('ice',+w.ice);f('lava',+w.lava);f('city',w.city);f('party',w.party);
+ f('here',w.void?0:1-(1-here)**3);v3('off',w.off);['A','B','C','D','E','F'].forEach(k=>v3(k,w.col[k.toLowerCase()]));
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),a=pitch,cx=Math.cos(a),sx=Math.sin(a),cz=Math.cos(w.tilt),sz=Math.sin(w.tilt);
+ /* view to planet: spin * pitch * tilt, column-major */
+ const m=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+ const M=m([[cy,0,-sy],[0,1,0],[sy,0,cy]],m([[1,0,0],[0,cx,sx],[0,-sx,cx]],[[cz,sz,0],[-sz,cz,0],[0,0,1]]));
+ gl.uniformMatrix3fv(U.rot,false,[0,1,2].flatMap(j=>[M[0][j],M[1][j],M[2][j]]));
+ const o=.36+pitch*.5,rt=w.tilt+.25;let N=[Math.sin(rt)*Math.cos(o),Math.cos(rt)*Math.cos(o),Math.sin(o)];if(Math.abs(N[2])<.06)N[2]=.06;v3('rn',N);
+ const mo=new Float32Array(16),rr=rnd(w.seed+9),ux=[N[1],-N[0],0],ul=Math.hypot(...ux);ux.forEach((v,i)=>ux[i]=v/ul);const uy=[N[1]*ux[2]-N[2]*ux[1],N[2]*ux[0]-N[0]*ux[2],N[0]*ux[1]-N[1]*ux[0]];
+ for(let i=0;i<w.moons;i++){const d=(w.rings?1.5+.22*w.rings:1.38)+i*.24,an=rr()*TAU+T*.22/d**1.5,c=Math.cos(an)*d,s=Math.sin(an)*d;mo.set([ux[0]*c+uy[0]*s,ux[1]*c+uy[1]*s,ux[2]*c+uy[2]*s,.055+rr()*.07],i*4)}
+ gl.uniform4fv(U.mo,mo);gl.drawArrays(gl.TRIANGLES,0,3)}
+function frame(now){requestAnimationFrame(frame);if(!vis||document.hidden){last=now;return}const raw=now-last,dt=Math.min(raw/1000,.05);last=now;
+ if(raw>45&&raw<400){if(++slow>24&&q>.6){q*=.8;slow=0}}else slow=Math.max(0,slow-1);
+ if(next){here-=dt*4.5;if(here<=0||still){W=next;next=null;here=still?1:0;tint(W)}}else if(here<1)here=Math.min(1,here+dt*1.5);
+ if(!still)T+=dt;if(!drag){yaw+=(still?0:dt*.09)+vy;vy*=.94}draw()}
+const heroSeen=new IntersectionObserver(e=>vis=e[0].isIntersecting);heroSeen.observe(cv);
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag[0])*.007;yaw+=vy;pitch=clamp(pitch+(e.clientY-drag[1])*.005,-.25,1.1);drag=[e.clientX,e.clientY]});
+for(const x of['pointerup','pointercancel'])cv.addEventListener(x,()=>drag=null);
+
+/* language */
+function tongue(w){const r=rnd(w.seed+3),P=a=>a[r()*a.length|0],c=[...new Set(w.L.map(l=>l.k).filter(k=>!/[aeiouy]/.test(k)))],v=[...new Set(w.V.map(l=>l.k))];
+ while(c.length<5)c.push(P([...'mnlrtkvsh']));while(v.length<2)v.push(P([...'aeiou']));const end=['','','',P(c),P(['n','r','l','sh'])];
+ const word=(a,b)=>{let s='',n=a+(r()*(b-a+1)|0);for(let i=0;i<n;i++)s+=P(c)+P(v)+(i===n-1?P(end):r()<.15?P(['n','r','l']):'');return s.replace(/q(?!u)/g,'k')};return{word,r}}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* creatures */
+const HAB={
+walk:['Walks backwards so it can admire where it has been.','Apologises to rocks. The rocks have started to expect it.','Stands completely still when nervous, and also when happy.','Collects round stones and will trade one for your full attention.','Falls asleep mid-step and finishes the step in the morning.','Has never lost a staring contest. Has never been told it was in one.','Hums at a pitch that makes soup taste better.','Buries its food, then its map, then gets hungry.'],
+swim:['Surfaces once a day to check that the sky is still there.','Navigates by gossip, and arrives late but well informed.','Keeps a small pebble it believes is an egg. Nobody has said anything.','Sings underwater and is shy about the bubbles.','Will follow any boat, as long as it is going the wrong way.','Waves at its reflection and waits politely for a reply.'],
+fly:['Has not landed in eleven years, purely out of stubbornness.','Flies in perfect formation, alone.','Naps on warm air and files a complaint when it cools.','Migrates every season, forgets why, and comes back to ask.','Delivers messages quickly to whoever is nearest.','Can only turn left, and has planned its life around this.'],
+ice:['Keeps a warm patch of ice and rents it to friends.','Its yawns freeze and are collected by children.'],
+lava:['Bathes in lava, then complains about the draught.','Uses its own shadow as a parasol.']};
+function beast(r,kind,H,cid){
+ const L=.5+r()*.24,C=.12+r()*.05,b=css(L,C,H),dk=css(L-.13,C,H-12),lt=css(L+.17,C*.75,H+15),ink='#17141c',bx=34+r()*20,by=27+r()*20,n=9,ph=r()*9;
+ let pts=[...Array(n)].map((_,i)=>{const a=i/n*TAU,k=1+.1*Math.sin(a*2+ph)+.06*Math.sin(a*3+ph*2);return[Math.cos(a)*bx*k,Math.sin(a)*by*k]});
+ const md=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],f=p=>p.map(v=>v.toFixed(1)).join(' ');let d='M'+f(md(pts[n-1],pts[0]));pts.forEach((p,i)=>d+='Q'+f(p)+' '+f(md(p,pts[(i+1)%n])));d+='Z';
+ let back='',front='',lift=0;const S=(p,w,c)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(kind==='walk'){const legs=2+(r()*3|0),h=16+r()*34;lift=by*.8+h;for(let i=0;i<legs;i++){const x=(i/(legs-1)-.5)*bx*1.25,o=(i%2?1:-1)*(4+r()*6);back+=S(`M${x-6} ${by*.3}q${o} ${h*.5} 0 ${h+by*.5-3}h-7`,8,dk);front+=S(`M${x+6} ${by*.45}q${-o} ${h*.4} 0 ${h+by*.35-3}h-8`,9,b)}
+  back+=S(`M${bx*.8} 0q${20+r()*22} ${-10-r()*30} ${12+r()*26} ${-34-r()*26}`,9,dk)}
+ else if(kind==='swim'){lift=by*.35;back+=`<path d="M${bx*.7} 0q32 -34 44 -30q-8 22 2 46q-24 0 -46 -8z" fill="${dk}"/><path d="M-14 ${-by*.75}q14 ${-34-r()*20} 38 -30q-10 16 -4 34z" fill="${dk}"/>`}
+ else if(kind==='fly'){lift=by+70+r()*40;const s=34+r()*22;back+=`<path d="M4 -8q${s*.4} ${-s*1.7} ${s*1.7} ${-s*1.25}q-6 ${s*.5} -${s*.5} ${s*.65}q2 ${s*.35} -${s*.55} ${s*.6}z" fill="${dk}"/>`;front+=`<path d="M-2 -4q${s*.1} ${-s*1.6} ${s*1.35} ${-s*1.55}q0 ${s*.6} -${s*.35} ${s*.8}q0 ${s*.45} -${s*.6} ${s*.75}z" fill="${lt}"/>`;back+=S(`M-8 ${by*.8}v14M8 ${by*.8}v12`,5,dk)}
+ else{lift=by+90+r()*50;for(let i=0;i<5;i++)back+=S(`M${(i-2)*bx*.32} ${by*.6}q${10-r()*20} ${24+r()*20} 0 ${46+r()*34}`,5,i%2?dk:lt)}
+ const sp=[...Array(3+(r()*5|0))].map(()=>`<circle cx="${(r()*1.3-.3)*bx}" cy="${(r()*1.4-.7)*by}" r="${3+r()*6}"/>`).join('');
+ const eN=[1,2,2,2,3][r()*5|0],stalk=r()<.45,er=eN===1?13:9.5-eN*.6;let ey='';
+ for(let i=0;i<eN;i++){const x=-bx*.42+(i-(eN-1)/2)*er*2.3,y=stalk?-by-14-(i%2)*9:-by*.18;if(stalk)ey+=S(`M${x*.8} ${-by*.6}L${x} ${y}`,6,b);ey+=`<g class="lid" style="animation-delay:${-ph}s"><circle cx="${x}" cy="${y}" r="${er}" fill="#fff"/><circle cx="${x-er*.28}" cy="${y+1}" r="${er*.52}" fill="${ink}"/><circle cx="${x-er*.45}" cy="${y-er*.25}" r="${er*.17}" fill="#fff"/></g>`}
+ const hat=stalk?'':r()<.5?S(`M${-bx*.3} ${-by*.85}q-4 -20 -16 -26M${-bx*.05} ${-by*.9}q4 -20 14 -28`,5,dk)+`<circle cx="${-bx*.3-16}" cy="${-by*.85-26}" r="6" fill="${lt}"/><circle cx="${-bx*.05+14}" cy="${-by*.9-28}" r="6" fill="${lt}"/>`:`<path d="M${-bx*.3} ${-by*.8}l4 -24 12 19 10 -23 8 26z" fill="${lt}"/>`;
+ return{lift,svg:`${back}${hat}<clipPath id="${cid}"><path d="${d}"/></clipPath><path d="${d}" fill="${b}"/><g clip-path="url(#${cid})"><ellipse cx="${bx*.2}" cy="${by*1.05}" rx="${bx*1.2}" ry="${by*.8}" fill="${dk}"/><ellipse cx="${-bx*.45}" cy="${-by*.72}" rx="${bx*.6}" ry="${by*.3}" fill="${lt}" opacity=".55"/><g fill="${lt}" opacity=".8">${sp}</g></g>${front}${ey}${S(`M${-bx*.62} ${by*.3}q${bx*.18} ${7+r()*5} ${bx*.36} 0`,3.5,ink)}`}}
+function crew(w){const {word}=tongue(w),r=rnd(w.seed+21),used=new Set();
+ const kinds=w.gas?['float','fly','float']:[w.water>.42&&!w.lava&&!w.ice?'swim':'walk','walk',w.cloud>.12?'fly':'walk'];
+ return kinds.map((k,i)=>{let pool=[...HAB[k==='float'?'fly':k]];if(i===1&&w.ice)pool=HAB.ice;if(i===1&&w.lava)pool=HAB.lava;pool=pool.filter(x=>!used.has(x));const t=pool[r()*pool.length|0];used.add(t);return{k,t,name:cap(word(2,3)),s:w.seed+77*i+5,H:(w.hue+[150,200,320][i]+r()*50)%360}})}
+
+/* the view */
+let fauna=[];
+function scene(w){const sv=$('scene'),X=sv.clientWidth,Y=sv.clientHeight;if(!X)return;sv.setAttribute('viewBox',`0 0 ${X} ${Y}`);const r=rnd(w.seed+50),h=w.hue,s=w.sea;let o='';
+ const sk0=css(w.lava?.42:.66,.1,w.lava?35:s),sk1=css(.92,.06,w.lava?55:h+40);
+ o+=`<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sk0}"/><stop offset=".72" stop-color="${sk1}"/></linearGradient></defs><rect width="${X}" height="${Y}" fill="url(#g0)"/>`;
+ const sun=clamp(30/w.dist,11,64);
+ for(let i=0;i<w.rings;i++)o+=`<ellipse cx="${X*.5}" cy="${Y*.95}" rx="${X*(.62+i*.035)}" ry="${Y*(.84+i*.045)}" fill="none" stroke="#fff" stroke-opacity="${.5-i*.1}" stroke-width="${Y*.022}"/>`;
+ o+=`<circle cx="${X*.2}" cy="${Y*.2}" r="${sun*1.7}" fill="#fff" opacity=".22"/><circle cx="${X*.2}" cy="${Y*.2}" r="${sun}" fill="#fffbe9"/>`;
+ for(let i=0;i<w.moons;i++){const m=13+r()*30,x=X*(.48+i*.13),y=Y*(.12+r()*.17);o+=`<clipPath id="m${i}"><circle cx="${x}" cy="${y}" r="${m}"/></clipPath><circle cx="${x}" cy="${y}" r="${m}" fill="${css(.95,.03,h)}"/><g clip-path="url(#m${i})" fill="${css(.8,.06,s)}"><circle cx="${x+m*.75}" cy="${y+m*.5}" r="${m}"/><circle cx="${x-m*.35}" cy="${y-m*.1}" r="${m*.18}"/></g>`}
+ const cl=Math.round(w.cloud*9);for(let i=0;i<cl;i++){const x=r()*X,y=Y*(.08+r()*.32),z=30+r()*50;o+=`<path d="M${x-z*1.4} ${y}a${z*.4} ${z*.4} 0 0 1 ${z*.7} ${-z*.3}a${z*.6} ${z*.6} 0 0 1 ${z*1.1} 0a${z*.4} ${z*.4} 0 0 1 ${z} ${z*.3}z" fill="#fff" opacity=".72"/>`}
+ const hill=(y,amp,L,C,H,k)=>{const p=r()*9;let d=`M0 ${Y}`;for(let i=0;i<=60;i++){const u=i/60*X/900,j=Math.sin(u*4*k+p)*.55+Math.sin(u*9*k+p*2)*.3,z=w.rough>.45&&k<2.4?Math.abs(Math.sin(u*7*k+p))*1.1-.4:0;d+=`L${(i/60*X).toFixed(1)} ${(y-amp*(j+z*w.rough)).toFixed(1)}`}return`<path d="${d}L${X} ${Y}Z" fill="${css(L,C,H)}" stroke="${css(L,C,H)}" stroke-width="3" stroke-linejoin="round"/>`};
+ const g=Y*.86;
+ if(w.gas){for(let i=0;i<5;i++)o+=hill(Y*(.5+i*.12),Y*.035,.86-i*.08,.07+i*.012,h+(i%2?28:0),1.1)}
+ else{o+=hill(Y*.56,Y*(.06+.13*w.rough),.8,.055,h+30,1);
+  if(w.city){const x0=X*(.56+r()*.1);for(let i=0;i<4+w.city*2;i++){const bw=14+r()*20,bh=26+r()*70,x=x0+i*27,y=Y*.64;o+=`<path d="M${x} ${y}v${-bh}a${bw/2} ${bw/2} 0 0 1 ${bw} 0v${bh}z" fill="${css(.5+r()*.12,.07,s)}"/>`;for(let j=0;j<bh/14-1;j++)o+=`<rect x="${x+bw/2-3}" y="${y-bh+6+j*14}" width="6" height="6" rx="2" fill="#ffe9a8"/>`}}
+  o+=hill(Y*.65,Y*(.04+.06*w.rough),.68,.095,h+14,1.7);
+  if(w.water>.2){const c=w.lava?'#ff5a1f':w.ice?css(.92,.03,s):css(.6,.1,s),c2=w.lava?'#ffb43d':w.ice?'#fff':css(.74,.09,s);o+=`<rect y="${Y*.68}" width="${X}" height="${Y*.32}" fill="${c}"/>`;for(let i=0;i<22;i++)o+=`<rect x="${r()*X}" y="${Y*(.7+r()*.14)}" width="${20+r()*70}" height="3" rx="1.5" fill="${c2}"/>`}
+  o+=hill(g,Y*.018,.5,.1,h,2.5);
+  for(let i=0;i<Math.max(5,X/75);i++){const x=r()*X,y=g+4+r()*Y*.1,z=24+r()*52,a=(r()-.5)*24,cc=css(.36+r()*.12,.09,h+(r()<.3?-60:8));o+=`<path d="M${x} ${y}q${a*.2} ${-z*.5} ${a} ${-z}" fill="none" stroke="${cc}" stroke-width="4" stroke-linecap="round"/>`+(w.seed%2?`<circle cx="${x+a}" cy="${y-z}" r="${5+z*.12}" fill="${css(.7,.13,s+60)}"/>`:`<path d="M${x+a*.5} ${y-z*.5}q18 -4 20 -20q-18 0 -20 20q-16 -2 -20 -16q16 -2 20 16" fill="${cc}"/>`)}}
+ const k=clamp(X/900,.72,1.35);
+ fauna.forEach((f,i)=>{const b=beast(rnd(f.s),f.k,f.H,'c'+i),x=X*[.19,.51,.82][i],y=f.k==='swim'?Y*.77:g+Y*.05,sc=k*[1,1.15,.95][i];
+  if(!w.gas&&f.k!=='swim')o+=`<ellipse cx="${x+8}" cy="${y}" rx="${50*sc}" ry="${8*sc}" fill="#000" opacity=".22"/>`;
+  o+=`<g transform="translate(${x} ${y-b.lift*sc}) scale(${sc})"><g${f.k==='walk'?'':` class="bob" style="animation-delay:-${i*1.3}s"`}>${b.svg}</g></g>`;
+  if(f.k==='swim')o+=`<path d="M${x-78*sc} ${y+4}q20 -12 40 0t40 0t40 0t40 0q-20 ${34*sc} -80 ${34*sc}t-80 ${-34*sc}z" fill="${css(.6,.1,s)}"/>`;});
+ if(!w.gas)o+=`<path d="M0 ${Y}V${Y*.95}Q${X*.3} ${Y*.91} ${X*.6} ${Y*.955}T${X} ${Y*.94}V${Y}Z" fill="${css(.38,.085,h-8)}"/>`;
+ sv.innerHTML=o}
+
+/* sound */
+let ac=null,timers=[],playing=false,nodes=[];
+function tune(w){const sc=w.lava?[0,1,4,5,7,8,11]:w.ice?[0,2,3,7,8]:[0,2,4,7,9],ls=w.L.slice(0,16),deg=ls.map(l=>(l.k.charCodeAt(0)-97)%(sc.length*2)),root=50+w.seed%8-(w.gas?8:0);
+ return{deg,midi:d=>root+12*Math.floor(d/sc.length)+sc[(d%sc.length+sc.length)%sc.length],beat:clamp(.2+w.rad*.07,.24,.42),n:sc.length}}
+function stop(){timers.forEach(clearTimeout);timers=[];nodes.forEach(n=>{try{n.stop()}catch{}});nodes=[];playing=false;$('sing').textContent='Play the anthem';$('sing0').textContent='Hear it sing';document.querySelectorAll('#notes .on').forEach(e=>e.classList.remove('on'))}
+function play(){if(playing)return stop();const w=next||W;if(w.void)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();ac.resume();
+ playing=true;$('sing').textContent=$('sing0').textContent='Stop';const t=tune(w),out=ac.createGain(),dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();out.gain.value=.5;dl.delayTime.value=t.beat*1.5;fb.gain.value=.25+w.water*.3;wet.gain.value=.35;out.connect(ac.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ac.destination);
+ const note=(m,at,len,vol,type)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.02);g.gain.exponentialRampToValueAtTime(.0008,at+len);o.connect(g);g.connect(out);o.start(at);o.stop(at+len+.05);nodes.push(o)};
+ const N=t.deg.length,ord=[...Array(N).keys()],rev=[...ord].reverse(),seq=[...ord.map(i=>[i,0]),...ord.map(i=>[i,2]),...rev.map(i=>[i,0]),...ord.map(i=>[i,0])],t0=ac.currentTime+.08,bars=$('notes').children;
+ seq.forEach(([i,sh],j)=>{const at=t0+j*t.beat,m=t.midi(t.deg[i]+sh);note(m+12,at,t.beat*2.6,.24,'triangle');if(w.V.includes(w.L[i]))note(m+24,at,t.beat*1.6,.06,'sine');if(j%4===0){const b=t.midi([0,3,1,2][(j/4|0)%4]);note(b-12,at,t.beat*4.6,.2,'sine');note(b,at,t.beat*4.4,.08,'triangle')}
+  timers.push(setTimeout(()=>{for(const b of bars)b.classList.remove('on');bars[i]?.classList.add('on')},(at-ac.currentTime)*1000))});
+ const end=seq.length*t.beat;note(t.midi(0)+12,t0+end,3,.24,'triangle');note(t.midi(0)-12,t0+end,3.4,.2,'sine');timers.push(setTimeout(stop,(end+3)*1000))}
+$('sing').onclick=$('sing0').onclick=play;
+
+/* words on the page */
+function tint(w){const s=document.documentElement.style,h=w.hue;s.setProperty('--field',css(.83,.115,h+25));s.setProperty('--ink',css(.21,.04,h));s.setProperty('--sea',css(.36,.085,w.sea));s.setProperty('--pale',css(.955,.022,h+30));s.setProperty('--hot',css(.72,.18,w.sea+150));s.setProperty('--deep',css(.17,.03,w.sea))}
+const climate=w=>w.temp>420?'scorching':w.temp>372?'molten':w.temp>318?'hot':w.temp>282?'mild':w.temp>258?'chilly':w.temp>215?'frozen':'deeply frozen';
+function sentence(w){if(w.void)return'You found it. There is nothing here, and quite a lot of it.';if(w.known)return'A mild ocean world with one moon and lights on the night side. Somebody already lives there. Be kind to it.';
+ const kind=w.gas?'gas giant':w.lava?(w.water>.5?'world of lava seas':'cinder world'):w.ice?(w.water>.5?'world under sea ice':'rock'):w.water>.62?'ocean world':w.water>.3?'world of seas and continents':'desert world',c=w.gas&&w.temp>372?'scorching':climate(w),bits=[];
+ if(w.rings)bits.push(w.rings===1?'a ring':num[w.rings]+' rings');if(w.moons)bits.push(w.moons===1?'a moon':num[w.moons]+' moons');if(w.city)bits.push('lights on the night side');
+ let s=(/^[aeiou]/.test(c)?'An ':'A ')+c+' '+kind+(bits.length?' with '+(bits.length>1?bits.slice(0,-1).join(', ')+' and '+bits.at(-1):bits[0]):'. Nobody has moved in yet')+'.';if(w.party)s+=' Every town is letting off fireworks.';return s}
+function rules(w){const j=a=>[...new Set(a.map(l=>l.c))].join(' '),deg=Math.round(w.temp-273.15),au=w.dist.toFixed(2),pc=x=>Math.round(x*100)+'%';
+ return[[w.L[0].c,'First letter sets the orbit',`${au} times Earth’s distance from its sun, so about ${deg}°C. A burns, Z freezes.`],
+ [w.n,'Length sets the size',w.gas?`${pl(w.n,'letter')} make a gas giant, ${w.rad.toFixed(1)} times as wide as Earth. Ten or more always do.`:`${pl(w.n,'letter')}: ${w.rad.toFixed(2)} times as wide as Earth. Ten letters would tip it into a gas giant.`],
+ [j(w.V),'Vowels are water',w.gas?'On a gas giant they become deep, dark cloud belts.':w.V.length?`Seas set to cover about ${pc(w.water)} of the surface${w.lava?', though here they are molten':w.ice?', frozen solid':''}.`:'No vowels, so almost no sea.'],
+ [j(w.K),'Hard letters are mountains',w.K.length?`${pl(w.K.length,'hard sound')} (b, c, d, g, k, p, q, t, x) crumpled the crust.`:'No b, c, d, g, k, p, q, t or x. The land is rolling and low.'],
+ [j(w.S),'Breathy letters are weather',w.S.length?`f, h, s, v, w and z blow in the clouds: this sky is ${pc(w.cloud)} busy.`:'No f, h, s, v, w or z. Clear skies.'],
+ [w.O.map(l=>l.c).join(' '),'An o becomes a ring',w.O.length?`${w.O.length>3?'More than three, so it keeps three':w.O.length===1?'One o or q, one ring':'One for each o or q'}.`:'No o or q, so no ring.'],
+ [j(w.I),'The dot on an i is a moon',w.I.length?`${pl(w.moons,'dot')} came loose from i or j and never landed.`:'No i or j, so nights are dark.'],
+ [w.D.map(l=>l.c).join(' '),'Repeated letters mean company',w.gas&&w.D.length?'Someone would live here, if there were a floor.':w.D.length?'A letter that comes back found a reason to stay. Look for lights on the dark side.':'Every letter appears once. The place is wild.']]}
+function fill(w){$('rest').hidden=!!w.void;$('say').textContent=sentence(w);fit();if(w.void)return;
+ $('whyl').textContent=w.known?'This one is an exception. Earth was here before the rules.':'Each letter has a job, so change one and see what moves. The colours, coastlines and creatures come from the word as a whole.'+(w.L.some(l=>l.x)?' Characters outside a to z each borrow a Latin letter, picked by their code number.':'');
+ $('rules').innerHTML=rules(w).filter((_,i)=>!w.known||i===-1).map(([a,b,c])=>`<li><b${a===''?' class="no"':''}>${esc(a===''?'none':a)}</b><h3>${b}</h3><p>${esc(c)}</p></li>`).join('');
+ fauna=crew(w);scene(w);$('folk').innerHTML=fauna.map((f,i)=>`<li><h3>${esc(f.name)}</h3><p>${f.t}</p></li>`).join('');
+ const g=tongue({...w,seed:w.seed+99}),hi=g.word(1,2),yr=g.word(1,2),you=g.word(1,1),good=g.word(2,2);
+ $('tl').textContent='The local language is built from the letters of its own name.';
+ $('talk').innerHTML=[['Hello',hi],['Thank you',good+' '+you],['Hello, friend',hi+' '+g.word(2,3)],['Happy new year',good+' '+yr],['Is that thing friendly?',g.word(1,2)+' '+fauna[1].name.toLowerCase()+' '+good+'?'],['Sorry, I landed on your '+(w.gas?'cloud':'roof'),g.word(2,3)+' '+g.word(1,2)+' '+you]].map(([a,b])=>`<li><span>${a}</span><b>${esc(cap(b))}</b></li>`).join('');
+ const t=tune(w),mx=t.n*2;$('al').textContent=`Each letter is a note. ${w.lava?'Hot worlds sing in a tense, bright scale':w.ice?'Cold worlds sing in a minor scale':'Mild worlds sing in a major scale'}, and bigger worlds sing slower.`;
+ $('notes').innerHTML=t.deg.map((d,i)=>`<i style="height:${22+78*(d+1)/mx}%">${esc(w.L[i].c)}</i>`).join('');
+ $('nyh').textContent='Next new year on '+w.name;
+ $('grav').textContent=w.g.toFixed(2)+' g';$('gravp').textContent=w.gas?'at the cloud tops. There is no ground to stand on, so pack a balloon.':`A 40 cm jump on Earth would lift you ${Math.round(40/w.g)} cm here.`;
+ $('day').textContent=(w.known?24:w.day.toFixed(1))+' hours';$('dayp').textContent=`from one sunrise to the next, ${Math.round(w.year*24/w.day).toLocaleString('en')} times a year.`;tick();age()}
+function age(){const w=next||W,v=clamp(parseFloat($('age').value)||0,0,120),y=v*365.25/w.year;$('ageo').textContent=(y<10?y.toFixed(1):Math.round(y))+' years old'}
+function tick(){const w=next||W;if(!w||w.void)return;const now=new Date();let left,n;
+ if(w.known){n=now.getFullYear()+1;left=new Date(n,0,1)-now}else{const y=w.year*864e5;n=Math.floor(now/y)+1;left=n*y-now}
+ const s=Math.floor(left/1000),z=v=>String(v).padStart(2,'0');$('cd').innerHTML=[[Math.floor(s/86400),'days'],[z(Math.floor(s/3600)%24),'hours'],[z(Math.floor(s/60)%60),'min'],[z(s%60),'sec']].map(([a,b])=>`<span style="white-space:nowrap">${a}<small>${b}</small></span> `).join('');
+ $('ny').textContent=w.known?`Then it will be ${n}.`:`Then it will be year ${n}. A year here lasts ${w.year<730?Math.round(w.year)+' Earth days':(w.year/365.25).toFixed(1)+' Earth years'}, counted from 1 January 1970, when computers started their clocks.`}
+setInterval(tick,1000);$('age').oninput=age;
+
+/* atlas */
+const KEY='word-planets';let book=[];try{book=JSON.parse(localStorage.getItem(KEY))||[]}catch{}if(!Array.isArray(book))book=[];book=book.filter(x=>typeof x==='string').slice(0,48);
+const start=['whisper','volcano','igloo','bookkeeper','silence','jalebi','constellation','earth'];
+function orbs(){const all=[...book,...start.filter(x=>!book.includes(x))];$('orbs').innerHTML=all.map((x,i)=>{const w=world(x),c=(...a)=>css(...a),ro=w.rings?`<path d="M-37 9a39 11 -14 0 0 76 -18" fill="none" stroke="var(--ink)" stroke-width="${2+w.rings}" stroke-linecap="round"/>`:'';
+ const r0=w.gas?27:15+w.rad*6,b=w.lava?'#ff6a2b':w.ice?c(.93,.03,w.sea):c(.5,.11,w.sea);
+ return`<li><button data-w="${esc(x)}"><svg viewBox="-39 -31 78 62" aria-hidden="true">${w.void?'<circle r="22" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 6"/>':`<clipPath id="o${i}"><circle r="${r0}"/></clipPath><circle r="${r0}" fill="${w.gas?c(.7,.12,w.hue+28):b}"/><g clip-path="url(#o${i})">${w.gas?[-16,-3,11].map(y=>`<rect x="-30" y="${y}" width="60" height="6" fill="${c(.5,.1,w.hue)}"/>`).join(''):`<path d="M-26 -9q12 -16 24 -6t4 14t-16 6t-12 -14M4 12q12 -12 22 -4v18h-20z" fill="${c(w.lava?.25:.62,.11,w.hue+14)}"/>`}<circle cx="9" cy="8" r="${r0*1.35}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="${r0*.6}"/></g>${ro}`}${w.void?'':[...Array(w.moons)].map((_,k)=>`<circle cx="${30-k*9}" cy="${-22-k*2}" r="3.4" fill="var(--ink)"/>`).join('')}</svg>${esc(x)}</button></li>`}).join('')}
+$('orbs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.w);scrollTo({top:0,behavior:still?'auto':'smooth'})}};
+
+const bagOf='lighthouse,sisu,umbrella,mischief,jellyfish,thunder,kiosk,nostalgia,pickle,avalanche,hiccup,velvet,zigzag,bamboo,saxophone,mango,quicksilver,firefly,tiptoe,glacier,origami,yonder,kerfuffle,crypt,oboe,marmalade,labyrinth,petrichor,cocoon,rhythm,dragonfly,noodle,wanderlust,ember,skydive,igloo,nothing,fireworks,onomatopoeia,juniper'.split(',');
+const inp=$('word');let deb=0;
+function fit(){const w=inp.clientWidth,n=Math.max(4,cut(inp.value).length);inp.style.fontSize=clamp(w/(n*.74),24,innerWidth>900?96:72)+'px';for(let z=parseFloat(inp.style.fontSize);z>16&&inp.scrollWidth>inp.clientWidth;z-=2)inp.style.fontSize=z+'px'}
+let ready=false;
+function go(v,set=true){v=v.slice(0,24);const w=world(v);if(set)inp.value=v;stop();if(W&&(next||W).name===w.name){fit();return}
+ if(!W){W=w;tint(w);if(still)here=1}else{next=w;if(!U||!vis){W=w;next=null;here=1;tint(w)}}fill(w);
+ if(ready){book=[w.name,...book.filter(x=>x!==w.name)].slice(0,48);clearTimeout(go.t);go.t=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}orbs();if(/^[a-z][a-z0-9-]*$/.test(w.name)&&!/^(settings|sidebar|customize|upgrade|downloads|comment.*)$/.test(w.name))try{history.replaceState(null,'','#'+w.name)}catch{}},50)}}
+inp.oninput=()=>{fit();clearTimeout(deb);deb=setTimeout(()=>inp.value.trim()&&go(inp.value,false),650)};
+$('f').onsubmit=e=>{e.preventDefault();clearTimeout(deb);if(inp.value.trim())go(inp.value,false);inp.blur()};
+$('luck').onclick=()=>{let x;do x=bagOf[Math.random()*bagOf.length|0];while(x===(next||W).name);go(x)};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)try{go(decodeURIComponent(h))}catch{}});
+const sizes=new ResizeObserver(()=>{fit();const w=next||W;if(w&&!w.void)scene(w)});sizes.observe($('hero'));
+function boot(d){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}if(d?.age)$('age').value=d.age;go(d?.word||h||'moonlight');ready=true;orbs();
+ if(!U){cv.style.background='radial-gradient(circle at 63% 40%,var(--field),var(--sea) 14%,#000 26%,transparent 27%)'}else requestAnimationFrame(frame)}
+window.claude?.hot?.snapshot?.(()=>({word:inp.value,age:$('age').value}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+document.fonts?.ready.then(fit);
+}
+</script></body></html>
